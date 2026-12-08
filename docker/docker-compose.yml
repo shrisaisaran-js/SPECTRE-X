@@ -1,0 +1,18 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes: [mongo-data:/data/db]
+    # Not published to the host: only reachable from the backend container.
+  backend:
+    build: { context: .., dockerfile: docker/backend.Dockerfile }
+    env_file: ../backend/.env
+    environment: { MONGO_URI: "mongodb://mongo:27017/spectrex", QUARANTINE_DIR: /quarantine }
+    ports: ["4000:4000"]
+    depends_on: [mongo]
+    volumes: [quarantine:/quarantine]   # outside any web root
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+volumes: { mongo-data: {}, quarantine: {} }

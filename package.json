@@ -1,0 +1,11 @@
+{
+  "name": "spectre-x",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": ["shared", "backend"],
+  "scripts": {
+    "test": "npm -w backend run test",
+    "typecheck": "npm -w backend run typecheck",
+    "dev:backend": "npm -w backend run dev"
+  }
+}
