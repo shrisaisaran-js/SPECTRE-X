@@ -1,7 +1,7 @@
 # SPECTRE-X
 AI-Powered Phishing Investigation Lab with Kernel-Aware Endpoint Forensics (defensive DFIR platform).
 
-## Build status (honest)
+## Build status 
 | Phase | Status |
 |---|---|
 | 1 Foundation (monorepo, shared Zod schemas, JWT, RBAC, cases, normalized events, WS, security middleware, Docker) | **Done, 28 unit/API tests passing** |
